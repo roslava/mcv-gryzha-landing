@@ -880,54 +880,62 @@
       margin-bottom: 32px;
       max-width: 36ch;
     }
-    .doctor { padding: var(--space-120) 0; background: var(--color-bone); }
+    .doctor { padding: var(--space-80) 0; background: #fff; }
     .doctor-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: var(--space-64);
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: var(--space-24);
+    }
+    .doctor-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      background: rgba(255,255,255,0.44);
     }
     .doctor-photo {
+      display: block;
       width: 100%;
-      max-width: 400px;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-img);
+      object-position: center 22%;
     }
-    .doctor-label {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--color-ember);
-      margin-bottom: var(--space-16);
+    .doctor-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: clamp(16px, 3vw, 24px);
     }
-    .doctor h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--color-ink);
-      margin-bottom: var(--space-24);
+    .doctor-card h3 { margin: 0 0 12px; }
+    .doctor-card h3 a { color: var(--color-ink); text-decoration: none; }
+    .doctor-card h3 a:hover, .doctor-card h3 a:focus-visible {
+      color: var(--color-hero-bg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .doctor-text {
-      max-width: 42ch;
-      margin-bottom: var(--space-32);
-      color: var(--color-ink-soft);
-      font-size: 17px;
-      line-height: 1.55;
-    }
-    .doctor-text strong { color: var(--color-ink); font-weight: 500; }
-    .doctor-more { margin: -8px 0 24px; }
-    .doctor-more a {
-      font-size: 0.9rem;
+    .doctor-surname {
+      display: block;
+      font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+      line-height: 1.12;
       font-weight: 600;
-      text-decoration: none;
-      opacity: 0.8;
-      transition: opacity 0.2s ease;
+      letter-spacing: -0.025em;
     }
-    .doctor-more a:hover { opacity: 1; }
+    .doctor-given { display: block; margin-top: 4px; font-size: 1.0625rem; line-height: 1.35; font-weight: 500; }
+    .doctor-specialty { color: var(--color-ink-soft); font-size: 0.9375rem; line-height: 1.5; margin-bottom: 20px; }
+    .doctor-branches-label {
+      margin-top: auto;
+      border-top: 1px solid var(--color-border);
+      padding-top: 14px;
+      color: var(--color-ink-soft);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .doctor-branches { list-style: none; margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.55; }
+    @media (min-width: 860px) {
+      .doctor-branches { min-height: 3.1em; }
+    }
+    .doctor-booking { align-self: flex-start; margin-top: 20px; }
     .cta-form {
       background: rgba(0, 78, 137, 0.35);
       -webkit-backdrop-filter: blur(16px) saturate(1.2);
@@ -1112,9 +1120,6 @@
       .illustration-slot--round { max-width: 320px; }
       .why-grid { grid-template-columns: 1fr; }
       .cta-grid { grid-template-columns: 1fr; gap: 40px; }
-      .doctor-grid { grid-template-columns: 1fr; gap: var(--space-48); }
-      .doctor-photo { max-width: 280px; margin: 0 auto; }
-      .doctor { padding: var(--space-80) 0; }
       section { padding: var(--space-64) 0; }
     }
     @media (max-width: 600px) {
@@ -1131,7 +1136,7 @@
         <img src="logo.svg" alt="Медицинский центр Власова" width="140" height="36" />
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#doctor" data-nav>Специалист</a></li>
+        <li><a href="#doctor" data-nav>Врачи</a></li>
         <li><a href="#about" data-nav>О заболевании</a></li>
         <li><a href="#symptoms" data-nav>Симптомы</a></li>
         <li><a href="#methods" data-nav>Методы</a></li>
@@ -1169,22 +1174,60 @@
     </section>
 
     <!-- DOCTOR -->
-    <section class="doctor" id="doctor">
-      <div class="container doctor-grid">
-        <div>
-          <img src="https://storage.yandexcloud.net/mcv26/daria_yuryevna00.jpg" alt="Дарья Юрьевна Колесникова — врач-невролог, физиотерапевт" class="doctor-photo" width="400" height="533" loading="lazy" />
+    <section class="doctor" id="doctor" aria-labelledby="doctors-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-head-left" id="doctors-title">Врачи</h2>
+          <span class="section-num">(01)</span>
         </div>
-        <div>
-          <div class="doctor-label">Специалист</div>
-          <h2>Дарья Юрьевна Колесникова</h2>
-          <p class="doctor-text"><strong>Врач-невролог</strong>, цефалголог, физиотерапевт. Специалист Медицинского центра Власова.</p>
-          <p class="doctor-more">
-            <a href="https://mcv26.ru/doctors/kolesnikova-darya-yurevna-stavropol/" target="_blank" rel="noopener noreferrer">Подробнее о враче</a>
-          </p>
-          <a href="#cta" class="btn-ember">
-            <span>Записаться на приём</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
+        <div class="doctor-grid">
+          <article class="doctor-card">
+            <img class="doctor-photo" src="https://storage.yandexcloud.net/mcv26/dr_Kolesnikova_landing_mcv_26.webp" alt="" loading="lazy" decoding="async" />
+            <div class="doctor-card-body">
+              <h3><a href="https://mcv26.ru/doctors/kolesnikova-darya-yurevna-stavropol/"><span class="doctor-surname">Колесникова</span> <span class="doctor-given">Дарья Юрьевна</span></a></h3>
+              <p class="doctor-specialty">Невролог, цефалголог, физиотерапевт</p>
+              <p class="doctor-branches-label">Принимает</p>
+              <ul class="doctor-branches">
+                <li>ул. Чехова, 45А</li>
+                <li>ул. Тухачевского, 26/5</li>
+              </ul>
+              <a href="#cta" class="btn-ember doctor-booking">
+                <span>Записаться на приём</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+          <article class="doctor-card">
+            <img class="doctor-photo" src="https://storage.yandexcloud.net/mcv26/dr_Bessonov_landing_mcv_26.webp" alt="" loading="lazy" decoding="async" />
+            <div class="doctor-card-body">
+              <h3><a href="https://mcv26.ru/doctors/bessonov-aleksandr-anatolevich-stavropol/"><span class="doctor-surname">Бессонов</span> <span class="doctor-given">Александр Анатольевич</span></a></h3>
+              <p class="doctor-specialty">Реабилитолог-физиотерапевт, кандидат медицинских наук</p>
+              <p class="doctor-branches-label">Принимает</p>
+              <ul class="doctor-branches">
+                <li>ул. Чехова, 45А</li>
+                <li>ул. Тухачевского, 26/5</li>
+              </ul>
+              <a href="#cta" class="btn-ember doctor-booking">
+                <span>Записаться на приём</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+          <article class="doctor-card">
+            <img class="doctor-photo" src="https://storage.yandexcloud.net/mcv26/dr_Shtemberg_landing_mcv_26.webp" alt="" loading="lazy" decoding="async" />
+            <div class="doctor-card-body">
+              <h3><a href="https://mcv26.ru/doctors/shtemberg-lyubov-valerevna-stavropol/"><span class="doctor-surname">Штемберг</span> <span class="doctor-given">Любовь Валерьевна</span></a></h3>
+              <p class="doctor-specialty">Невролог, кандидат медицинских наук</p>
+              <p class="doctor-branches-label">Принимает</p>
+              <ul class="doctor-branches">
+                <li>ул. Тухачевского, 26/5</li>
+              </ul>
+              <a href="#cta" class="btn-ember doctor-booking">
+                <span>Записаться на приём</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1194,7 +1237,7 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-left">О заболевании</div>
-          <span class="section-num">(01)</span>
+          <span class="section-num">(02)</span>
         </div>
         <div class="section-intro">
           <div class="section-intro-text">
@@ -1242,7 +1285,7 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-left">Симптомы</div>
-          <span class="section-num">(02)</span>
+          <span class="section-num">(03)</span>
         </div>
         <div class="section-intro section-intro--ill-left">
           <div class="illustration-slot illustration-slot--round" id="ill-004">
@@ -1314,7 +1357,7 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-left">Методы лечения</div>
-          <span class="section-num">(03)</span>
+          <span class="section-num">(04)</span>
         </div>
         <div class="section-intro">
           <div class="section-intro-text">
@@ -1359,7 +1402,7 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-left">Преимущества</div>
-          <span class="section-num">(04)</span>
+          <span class="section-num">(05)</span>
         </div>
         <div class="section-intro section-intro--ill-left">
           <div class="illustration-slot illustration-slot--round" id="ill-006">
@@ -1395,7 +1438,7 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-left">Вопросы и ответы</div>
-          <span class="section-num">(05)</span>
+          <span class="section-num">(06)</span>
         </div>
         <h2 class="section-title">Частые вопросы о межпозвоночной грыже</h2>
         <div class="faq-list">
